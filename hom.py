@@ -29,8 +29,9 @@ def load_data(csv_path):
         st.error(f"Error loading CSV: {e}")
         return pd.DataFrame(), []
 
-# Try default CSV first (same folder as app)
-default_csv = "Tourism_Lebanon_2023.csv"
+# --- CSV path (relative to this script) ---
+default_csv = os.path.join(os.path.dirname(__file__), "Tourism_Lebanon_2023.csv")
+
 if os.path.exists(default_csv):
     df, facility_cols = load_data(default_csv)
 else:
@@ -65,7 +66,7 @@ df = df[df["Total_facilities"] >= min_facilities]
 
 # Reset filters button
 if st.sidebar.button("Reset filters"):
-    df, facility_cols = load_data(default_csv if os.path.exists(default_csv) else uploaded_file)
+    df, facility_cols = load_data(default_csv)
     towns = []
     min_facilities = int(df["Total_facilities"].min())
     st.experimental_rerun()
@@ -121,3 +122,4 @@ st.markdown("""
   - **Ghobairi** has the most cafes.  
 - This indicates that some towns provide a balanced offering, while others specialize in certain services.  
 """)
+
